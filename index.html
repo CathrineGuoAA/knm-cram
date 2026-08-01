@@ -1,0 +1,656 @@
+<title>荷村上岸计划 · KNM 场景题实战库</title>
+<style>
+:root{
+  --bg:#f7f5f0; --card:#ffffff; --ink:#1c1c1a; --sub:#6b6a63;
+  --accent:#e8622c; --accent2:#0f5c4c; --line:#e5e1d8; --good:#1c7a4a; --bad:#c23b3b;
+  --chip:#f0ede4; --warn:#b8860b;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#151513; --card:#1f1e1b; --ink:#f2f0e9; --sub:#a6a396; --accent:#ff7a3d; --accent2:#3ecf9b; --line:#33322c; --good:#3ecf9b; --bad:#ff6b6b; --chip:#2a2924; --warn:#e0b34d; }
+}
+:root[data-theme="dark"]{ --bg:#151513; --card:#1f1e1b; --ink:#f2f0e9; --sub:#a6a396; --accent:#ff7a3d; --accent2:#3ecf9b; --line:#33322c; --good:#3ecf9b; --bad:#ff6b6b; --chip:#2a2924; --warn:#e0b34d; }
+:root[data-theme="light"]{ --bg:#f7f5f0; --card:#ffffff; --ink:#1c1c1a; --sub:#6b6a63; --accent:#e8622c; --accent2:#0f5c4c; --line:#e5e1d8; --good:#1c7a4a; --bad:#c23b3b; --chip:#f0ede4; --warn:#b8860b; }
+
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 80px;}
+h1{font-size:1.5rem;margin:4px 0 2px;letter-spacing:-.01em;}
+h2{font-size:1.1rem;margin:0 0 10px;}
+.brandline{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.tag-beta{background:var(--accent);color:#fff;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:999px;}
+.sub{color:var(--sub);font-size:.88rem;margin-bottom:14px;line-height:1.5;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;}
+.disclaimer{background:var(--chip);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:.76rem;color:var(--sub);line-height:1.6;margin-bottom:16px;}
+.disclaimer b{color:var(--warn);}
+.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr;}
+@media(max-width:520px){.grid{grid-template-columns:1fr;}}
+button{font-family:inherit;cursor:pointer;}
+.btn{display:block;width:100%;text-align:left;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);font-size:.95rem;font-weight:600;transition:transform .08s ease, border-color .15s;}
+.btn:hover{border-color:var(--accent);}
+.btn:active{transform:scale(.98);}
+.btn .d{font-weight:400;color:var(--sub);font-size:.8rem;margin-top:3px;}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+.btn.primary .d{color:rgba(255,255,255,.85);}
+.btn.hero{background:linear-gradient(135deg,var(--accent),#ff9457);color:#fff;border:none;padding:20px;border-radius:16px;box-shadow:0 6px 20px -8px rgba(232,98,44,.5);}
+.btn.hero .d{color:rgba(255,255,255,.9);}
+.btn.hero .big{font-size:1.15rem;}
+.pillrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.pill{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.78rem;color:var(--sub);}
+.stat{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;}
+.stat b{font-size:1.5rem;display:block;color:var(--accent);}
+.stat span{font-size:.75rem;color:var(--sub);}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;}
+.back{color:var(--sub);font-size:.85rem;border:none;background:none;padding:6px 0;flex-shrink:0;}
+.progressbar{height:6px;border-radius:4px;background:var(--chip);overflow:hidden;margin:10px 0 18px;}
+.progressbar > div{height:100%;background:var(--accent);transition:width .25s;}
+.qmeta{display:flex;justify-content:space-between;font-size:.75rem;color:var(--sub);margin-bottom:6px;}
+.qtext{font-size:1.08rem;font-weight:600;line-height:1.5;margin-bottom:16px;}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:10px;font-size:.94rem;color:var(--ink);}
+.opt .oletter{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--chip);font-size:.72rem;font-weight:700;margin-right:8px;color:var(--sub);}
+.opt:hover:not(:disabled){border-color:var(--accent);}
+.opt.correct{border-color:var(--good);background:color-mix(in srgb, var(--good) 12%, var(--card));}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 12%, var(--card));}
+.opt:disabled{cursor:default;}
+.explain{background:var(--chip);border-radius:12px;padding:14px 16px;margin-top:4px;font-size:.88rem;line-height:1.6;display:none;}
+.explain.show{display:block;}
+.explain b{color:var(--accent2);}
+.vocabtag{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:.75rem;margin:6px 4px 0 0;color:var(--sub);}
+.footer-actions{display:flex;gap:10px;margin-top:16px;}
+.footer-actions .btn{flex:1;}
+.chapterlist{display:flex;flex-direction:column;gap:8px;}
+.chaprow{display:flex;justify-content:space-between;align-items:center;background:var(--chip);border-radius:12px;padding:12px 14px;}
+.chaprow .name{font-weight:600;font-size:.92rem;}
+.chaprow .meta{font-size:.75rem;color:var(--sub);margin-top:2px;}
+.chaprow button{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:.8rem;font-weight:600;flex-shrink:0;}
+.badge{background:var(--accent2);color:#fff;font-size:.68rem;padding:2px 7px;border-radius:999px;font-weight:700;}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);background:var(--chip);padding:6px 12px;border-radius:999px;font-size:.85rem;}
+.vocab-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px;}
+.vocab-term{font-size:1.05rem;font-weight:700;color:var(--accent);}
+.vocab-def{font-size:.88rem;margin-top:4px;line-height:1.5;}
+.vocab-zh{font-size:.82rem;color:var(--sub);margin-top:4px;}
+.vocab-from{font-size:.72rem;color:var(--sub);margin-top:8px;font-style:italic;}
+.hint{font-size:.8rem;color:var(--sub);text-align:center;padding:30px 10px;}
+.summarybig{text-align:center;padding:10px 0 20px;}
+.summarybig .num{font-size:2.8rem;font-weight:800;color:var(--accent);}
+.summarybig .lbl{color:var(--sub);font-size:.85rem;}
+.passbanner{text-align:center;padding:16px;border-radius:14px;margin-bottom:16px;font-weight:700;font-size:1.05rem;}
+.passbanner.pass{background:color-mix(in srgb, var(--good) 15%, var(--card));color:var(--good);border:1px solid var(--good);}
+.passbanner.fail{background:color-mix(in srgb, var(--bad) 15%, var(--card));color:var(--bad);border:1px solid var(--bad);}
+.reviewlist{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
+.rq{background:var(--chip);border-radius:12px;padding:12px 14px;font-size:.85rem;}
+.rq .q{font-weight:600;margin-bottom:4px;}
+.rq .a{color:var(--good);}
+.rq .yours{color:var(--bad);}
+select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.9rem;margin-bottom:12px;}
+.clearlink{font-size:.78rem;color:var(--bad);background:none;border:none;text-decoration:underline;padding:0;}
+.rulelist{margin:10px 0 0;padding-left:20px;font-size:.85rem;line-height:1.8;color:var(--ink);}
+.footer-credit{text-align:center;font-size:.72rem;color:var(--sub);margin-top:30px;line-height:1.7;}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+/* ---------------- DATA ---------------- */
+const CH = {
+  geo:{name:"1. 认识荷兰 (地理)", icon:"🗺️"},
+  mensen:{name:"2. 荷兰人 (风俗/社交)", icon:"🎉"},
+  gezondheid:{name:"3. 医疗健康", icon:"🏥"},
+  wonen:{name:"4. 住房", icon:"🏠"},
+  dienst:{name:"5. 公共服务", icon:"🏛️"},
+  opvoeding:{name:"6. 教育/育儿", icon:"🎓"},
+  werken:{name:"7. 工作", icon:"💼"},
+  samenleven:{name:"8. 共同生活/价值观", icon:"🤝"},
+  geschiedenis:{name:"9. 荷兰历史", icon:"📜"},
+  politiek:{name:"10. 荷兰政治", icon:"🏛️"}
+};
+const EXAM_TOTAL = 45;
+const EXAM_PASS = 27;
+const EXAM_MINUTES = 40;
+
+// q: [chapter, question, [options], correctIndex, explanation, [[term,def,zh],...]]
+const RAW = [
+// ===== 1. 地理 (geo) =====
+["geo","Wat zijn de buurlanden van Nederland?",["Duitsland en België","Frankrijk en Duitsland","Denemarken en Duitsland"],0,"Nederland grenst aan Duitsland (oosten) en België (zuiden).",[["buurland","land dat naast jouw land ligt","邻国"]]],
+["geo","Hoeveel provincies heeft Nederland?",["10","12","14"],1,"Nederland heeft 12 provincies, elk met een eigen hoofdstad.",[["provincie","een stukje land / regio van Nederland","省份"]]],
+["geo","Wat is de hoofdstad van Nederland?",["Den Haag","Amsterdam","Rotterdam"],1,"Amsterdam is de hoofdstad, maar de regering zit in Den Haag.",[["hoofdstad","de belangrijkste stad van een land/provincie","首都"]]],
+["geo","Waar zit de regering van Nederland?",["Amsterdam","Den Haag","Rotterdam"],1,"Den Haag is de stad van de regering (koning, ministers, parlement).",[["regering","de koning + minister-president + ministers","政府"]]],
+["geo","Welke stad heeft de grootste haven van Europa?",["Amsterdam","Rotterdam","Utrecht"],1,"Rotterdam heeft de grootste haven van Europa (Europoort).",[["haven","plek waar schepen komen","港口"]]],
+["geo","Wat is Schiphol?",["Een haven","Het grootste vliegveld van Nederland","Een rivier"],1,"Schiphol ligt bij Amsterdam en is het grootste vliegveld van Nederland.",[["vliegveld","plek waar vliegtuigen landen en vertrekken","机场"]]],
+["geo","Wat is een polder?",["Land dat vroeger water was","Een berg","Een dijk"],0,"Een polder is drooggemaakt land, bijvoorbeeld in de provincie Flevoland.",[["polder","land dat vroeger water was, nu drooggemaakt","圩田(填海造陆)"]]],
+["geo","Wat beschermt Nederland tegen water?",["Alleen de zee","Duinen en dijken","Bergen"],1,"Duinen en dijken zijn hoger dan het land en beschermen Nederland.",[["dijk","muur van aarde tegen water","堤坝"]]],
+["geo","Wat is het hoogste punt van Nederland?",["323 meter (Limburg)","1000 meter (Friesland)","Nederland heeft geen hoge punten"],0,"323 meter in Limburg — dat is niet hoog, Nederland is een laag land.",[["laag land","Nederland heeft bijna geen bergen","低地国家"]]],
+["geo","Welke rivier komt uit Zwitserland?",["De Maas","De Rijn","De IJssel"],1,"De Rijn komt uit Zwitserland; de Maas komt uit Frankrijk.",[["rivier","stromend water dat naar zee gaat","河流"]]],
+["geo","Waar liggen de Waddeneilanden?",["In het zuiden","In het noorden van Nederland","In het midden"],1,"De Waddeneilanden liggen in het noorden: Texel, Vlieland, Terschelling, Ameland, Schiermonnikoog.",[["Waddeneiland","eiland in het noorden van Nederland","瓦登群岛"]]],
+["geo","Hoeveel mensen wonen ongeveer in Nederland?",["7 miljoen","17 miljoen","25 miljoen"],1,"Nederland heeft ongeveer 17 miljoen inwoners en is dichtbevolkt.",[["dichtbevolkt","veel mensen wonen op een klein stuk land","人口稠密"]]],
+["geo","Wat is de tweede taal van Nederland?",["Duits","Fries","Engels"],1,"Fries is de tweede officiële taal, vooral gesproken in de provincie Friesland.",[["Fries","de tweede taal van Nederland, gesproken in Friesland","弗里斯兰语"]]],
+["geo","Heeft Nederland een president?",["Ja","Nee, Nederland heeft een koning","Ja, en ook een koning"],1,"Nederland heeft geen president, maar een koning (staatshoofd).",[["koning","staatshoofd van Nederland (geen president)","国王"]]],
+["geo","U hoort mensen op straat in Friesland Fries praten. Wat is dit?",["Een dialect van het Duits","De tweede officiële taal van Nederland","Een taal die alleen op school wordt geleerd"],1,"Fries is een echte, erkende officiële taal — geen dialect.",[["officiële taal","taal die de overheid erkent","官方语言"]]],
+["geo","Waar (Waar / Niet waar): Fries is gewoon een dialect van het Nederlands, geen aparte taal.",["Waar","Niet waar"],1,"Niet waar — Fries is een erkende, aparte officiële taal, geen dialect.",[["dialect","een streekvariant van een taal","方言"]]],
+
+// ===== 2. Mensen / omgang (mensen) =====
+["mensen","Wanneer is Koningsdag?",["27 april","5 mei","5 december"],0,"Koningsdag is op 27 april, de verjaardag van de koning.",[["Koningsdag","verjaardag van de koning, 27 april","国王日"]]],
+["mensen","Wat vier je op 5 mei?",["Koningsdag","Bevrijdingsdag","Kerstmis"],1,"5 mei is Bevrijdingsdag: het einde van de Tweede Wereldoorlog in Nederland.",[["Bevrijdingsdag","5 mei, einde WOII in Nederland","解放日"]]],
+["mensen","Wat doet u op 4 mei om 20:00 uur?",["Feestvieren","2 minuten stilte houden","Boodschappen doen"],1,"Op Dodenherdenking is er om 20:00 uur 2 minuten stilte voor de doden.",[["Dodenherdenking","4 mei, herdenken van mensen die stierven in de oorlog","阵亡将士纪念日"]]],
+["mensen","Waar / Niet waar: Sinterklaas is een christelijk feest.",["Waar","Niet waar"],1,"Niet waar — Sinterklaas is GEEN christelijk feest, in tegenstelling tot Kerstmis.",[["Sinterklaas","feest op 5 december, kinderen krijgen cadeautjes","圣尼古拉斯节"]]],
+["mensen","Een vriendin van u is ziek. Welke kaart stuurt u?",["Gefeliciteerd","Gecondoleerd","Beterschap"],2,"Bij ziekte stuur je een kaart met 'Beterschap'.",[["beterschap","wens bij ziekte","早日康复"]]],
+["mensen","De vader van een collega is overleden. Wat schrijft u op de kaart?",["Gefeliciteerd","Gecondoleerd","Proficiat"],1,"Bij overlijden schrijf je 'Gecondoleerd' aan de familie.",[["gecondoleerd","wat je zegt/schrijft als iemand dood is","节哀"]]],
+["mensen","Hoeveel zoenen geven goede vrienden elkaar meestal als begroeting?",["1","2","3"],2,"Mensen die elkaar goed kennen geven meestal 3 zoenen.",[["zoenen","kus op de wang als begroeting","亲吻(打招呼)"]]],
+["mensen","U heeft een afspraak bij de dokter. Hoe spreekt u de dokter aan?",["Je / jij","U","Voornaam"],1,"Bij formeel contact (dokter, baas, onbekenden) gebruik je 'U'.",[["formeel","officieel, beleefd contact","正式的"]]],
+["mensen","U kunt een officiële afspraak (bijv. bij het ziekenhuis) niet halen. Wat doet u het beste?",["Niets, u gaat gewoon een andere keer","U belt om de afspraak af te zeggen","U stuurt een kaartje"],1,"Bij een officiële afspraak moet je altijd bellen als je niet kunt komen.",[["afspraak afzeggen","laten weten dat je niet kunt komen","取消预约"]]],
+["mensen","In veel Nederlandse gemeenten zijn winkels op zondag dicht. Wat is hiervan de belangrijkste reden?",["Het is wettelijk verplicht vanwege het geloof","De gemeente en de winkelier mogen dit zelf bepalen","Er komen op zondag geen klanten"],1,"Sinds de Winkeltijdenwet ligt de keuze bij de gemeente en de winkelier zelf — het is geen verplichting vanuit het geloof.",[["koopzondag","zondag waarop winkels open mogen zijn","购物星期天"],["Winkeltijdenwet","wet die bepaalt wanneer winkels open mogen zijn","商店营业时间法"]]],
+["mensen","Wat betekent 'gastarbeiders'?",["Vluchtelingen","Mensen die naar Nederland kwamen om te werken","Toeristen"],1,"Gastarbeiders (o.a. uit Turkije en Marokko, rond 1970) kwamen naar Nederland om te werken.",[["gastarbeider","buitenlander die naar NL kwam om te werken","客籍工人"]]],
+["mensen","Waarom kwamen veel vluchtelingen naar Nederland (1980-2000)?",["Voor werk","Vanwege oorlog en problemen in eigen land","Voor studie"],1,"Vluchtelingen kwamen vanwege oorlog en problemen, o.a. uit Vietnam, Iran, Irak, Somalië.",[["vluchteling","iemand die vlucht voor oorlog/problemen","难民"]]],
+["mensen","U maakt kennis met uw nieuwe buren. Wat doet u meestal?",["U geeft een hand en zegt uw naam","U geeft 3 zoenen","U doet niets, u wacht af"],0,"Bij kennismaken geef je een hand en zeg je je naam.",[["kennismaken","hand geven en je naam zeggen","相互认识"]]],
+["mensen","U gaat op bezoek bij Nederlandse vrienden. Wat neemt u vaak mee?",["Alleen geld","Bloemen of een klein cadeautje","Niets, dat is niet gebruikelijk"],1,"Op bezoek neem je vaak een cadeau of bloemen mee.",[["op bezoek","iemand thuis bezoeken","做客/拜访"]]],
+["mensen","Uw buren maken 's avonds laat harde muziek. Wat doet u het beste?",["Meteen de politie bellen","Rustig en vriendelijk tegen de buren zeggen dat u er last van heeft","Niets zeggen, dat hoort erbij"],1,"Nederlanders zijn direct: je zegt rustig en vriendelijk als je ergens last van hebt. Pas als dat niet werkt, bel je de politie.",[["direct","je zegt gewoon wat je denkt/voelt","直接(荷兰人的性格特点)"]]],
+["mensen","U geeft een cadeau op een verjaardag. De jarige zegt: 'Dat had je nou niet moeten doen!' Wat betekent dit meestal?",["De jarige is niet blij met het cadeau","De jarige is blij, maar vindt het niet per se nodig","U heeft het verkeerde cadeau gekocht"],1,"Dit is een beleefde uitdrukking van blijdschap/verrassing, geen kritiek.",[["dat had je niet moeten doen","beleefde reactie op een cadeau (positief bedoeld)","你太客气了(礼貌用语)"]]],
+["mensen","Waar / Niet waar: op christelijke feestdagen zoals Kerstmis zijn bijna alle winkels gewoon open.",["Waar","Niet waar"],1,"Niet waar — op de meeste christelijke feestdagen zijn winkels juist dicht.",[["christelijke feestdag","feest dat te maken heeft met het christelijk geloof","基督教节日"]]],
+
+// ===== 3. Gezondheid (gezondheid) =====
+["gezondheid","U heeft een gezondheidsklacht, maar het is geen spoedgeval. Waar gaat u eerst naartoe?",["Het ziekenhuis","De huisarts","112 bellen"],1,"Bij gezondheidsklachten ga je eerst naar de huisarts.",[["huisarts","de eerste dokter die je bezoekt bij klachten","家庭医生"]]],
+["gezondheid","Wanneer belt u 112?",["Bij een verkoudheid","Bij een levensbedreigende noodsituatie","Voor een gewone afspraak"],1,"112 bel je alleen bij spoed: politie, brandweer, ambulance nodig.",[["112","alarmnummer voor spoedgevallen","紧急报警电话"]]],
+["gezondheid","U wilt naar een specialist in het ziekenhuis. Wat heeft u hiervoor nodig?",["Niets, u kunt gewoon binnenlopen","Een verwijsbrief van de huisarts","Alleen een afspraak"],1,"De huisarts moet je doorverwijzen met een verwijsbrief.",[["verwijsbrief","brief van de huisarts naar de specialist","转诊信"]]],
+["gezondheid","U heeft een recept van de huisarts. Wat doet u ermee?",["Naar de huisarts terugbrengen","Naar de apotheek brengen","Bewaren"],1,"Met een recept ga je naar de apotheek om medicijnen te halen.",[["recept","papier van de dokter waarmee je medicijnen kunt halen","处方"],["apotheek","plek waar je medicijnen haalt","药店"]]],
+["gezondheid","Waar / Niet waar: kinderen tot 18 jaar zijn gratis verzekerd voor de basisverzekering.",["Waar","Niet waar"],0,"Waar — kinderen tot 18 jaar betalen geen premie; volwassenen wel.",[["premie","geld dat je elke maand betaalt voor een verzekering","保费"]]],
+["gezondheid","Wat is het eigen risico?",["Geld dat je altijd terugkrijgt","Een bedrag dat je eerst zelf moet betalen voor zorg","De premie"],1,"Iedereen heeft een verplicht eigen risico (standaard €385) dat je eerst zelf betaalt.",[["eigen risico","bedrag dat je zelf moet betalen voordat de verzekering betaalt","自付额"]]],
+["gezondheid","David is 60 jaar. Zijn eigen risico van €385 kan hij niet in één keer betalen. Wat kan hij het beste doen?",["Contact opnemen met de zorgverzekeraar voor een betalingsregeling (in termijnen betalen)","Zelf zijn eigen risico verlagen","Vragen om vrijstelling van het eigen risico"],0,"Het eigen risico moet iedereen betalen; je kunt het niet verlagen of ontlopen, maar veel zorgverzekeraars bieden een betalingsregeling zodat je in termijnen kunt betalen.",[["betalingsregeling","afspraak om een bedrag in delen (termijnen) te betalen","分期付款计划"],["eigen risico","bedrag dat je zelf moet betalen voordat de verzekering betaalt","自付额"]]],
+["gezondheid","Wanneer gaat u naar de SEH (Spoedeisende Hulp)?",["Voor een gewone afspraak","Bij spoed, buiten kantooruren, zonder afspraak","Alleen overdag"],1,"De SEH is voor snelle hulp, je kunt er zonder afspraak heen bij spoed.",[["SEH","Spoedeisende Hulp, snelle hulp in het ziekenhuis","急诊室"]]],
+["gezondheid","Mag u medicijnen delen met iemand anders?",["Ja, altijd","Nee","Alleen familie"],1,"Andere mensen mogen jouw medicijnen niet gebruiken.",[["medicijn","middel tegen een ziekte","药物"]]],
+["gezondheid","Wat doet de assistente van de huisarts?",["Opereren","De telefoon aannemen en afspraken maken","Medicijnen voorschrijven"],1,"Je belt eerst de assistente om een afspraak te maken.",[["assistente","helpt de huisarts, maakt afspraken","医生助理"]]],
+["gezondheid","U koopt paracetamol zonder recept bij de drogist. Wie betaalt dit?",["De zorgverzekering","U betaalt dit altijd zelf","De huisarts"],1,"Medicijnen zonder recept (bijv. paracetamol) moet je altijd zelf betalen.",[["zonder recept","medicijn dat je zonder doktersbriefje kunt kopen","无需处方"]]],
+["gezondheid","Wat is een bijsluiter?",["Een recept","Een brief met informatie bij medicijnen","Een rekening"],1,"De bijsluiter zit bij medicijnen en geeft informatie over gebruik.",[["bijsluiter","informatiebrief bij medicijnen","说明书"]]],
+["gezondheid","Hoe vaak moet u de meterstand van gas/elektriciteit doorgeven?",["Elke maand","1 keer per jaar","Nooit"],1,"Je geeft 1 keer per jaar de meterstand door aan het energiebedrijf.",[["meterstand","het getal op de meter voor gas/water/stroom","水电表读数"]]],
+["gezondheid","U reist met de trein zonder geldig vervoersbewijs. Wat gebeurt er?",["Niets","U krijgt een boete","U krijgt korting"],1,"Zwart reizen (zonder OV-kaart/kaartje) levert een boete op.",[["boete","geld dat je moet betalen als straf","罚款"]]],
+["gezondheid","Mag u zelf uw huisarts kiezen?",["Nee, de gemeente kiest","Ja, u mag zelf een huisarts kiezen","Alleen met verwijzing"],1,"Je mag zelf een huisarts kiezen (vaak in de buurt) en je aanmelden.",[["aanmelden","je inschrijven bij een huisarts","登记(注册)"]]],
+["gezondheid","Wat is zorgtoeslag?",["Een boete","Geld terug van de Belastingdienst bij een laag inkomen","Een verzekering"],1,"Zorgtoeslag krijg je van de Belastingdienst als je premie te hoog is vergeleken met je inkomen.",[["zorgtoeslag","geld terug voor de zorgverzekering bij laag inkomen","医疗补贴"]]],
+["gezondheid","U heeft kiespijn. Wat doet u het beste?",["Gewoon binnenlopen bij de tandarts","Bellen voor een afspraak bij de tandarts","Naar de SEH gaan"],1,"Bij kiespijn of tandpijn bel je de tandarts voor een afspraak.",[["tandarts","dokter voor je tanden en kiezen","牙医"]]],
+["gezondheid","Uw kind heeft 's avonds laat hoge koorts. De huisartsenpraktijk is dicht. Wat doet u?",["Wachten tot de volgende ochtend","Het nummer van de huisartsenpost bellen","Direct naar het ziekenhuis lopen zonder te bellen"],1,"Buiten kantooruren belt u eerst de huisartsenpost (of het bekende avond/nacht/weekend-nummer); zij zeggen wat u moet doen.",[["huisartsenpost","huisartsenhulp in de avond/nacht/weekend","夜间/周末急诊医生站"]]],
+
+// ===== 4. Wonen (wonen) =====
+["wonen","U wilt een huis kopen. Wat heeft u hiervoor meestal nodig?",["Alleen spaargeld","Een hypotheek van de bank","Een OV-kaart"],1,"Voor een huis leen je geld bij de bank: een hypotheek.",[["hypotheek","geld dat je leent van de bank om een huis te kopen","房屋贷款"]]],
+["wonen","Wie helpt u meestal bij het zoeken en kopen van een huis?",["Alleen de notaris","Een makelaar","De huurcommissie"],1,"Een makelaar helpt bij het zoeken en kopen/verkopen van een huis.",[["makelaar","iemand die helpt bij kopen/verkopen van een huis","房产中介"]]],
+["wonen","Waar tekent u het contract als u een huis koopt?",["Bij de makelaar","Bij de notaris","Bij de bank"],1,"Bij de notaris worden de afspraken vastgelegd en teken je het contract.",[["notaris","officiële persoon die contracten vastlegt","公证人"]]],
+["wonen","U heeft een koophuis. Wie betaalt de reparaties?",["De verhuurder","U, als eigenaar zelf","De gemeente"],1,"In een koophuis betaal je alle reparaties en onderhoud zelf.",[["onderhoud","huis/tuin goed en mooi houden","维护(房屋保养)"]]],
+["wonen","Uw kraan in uw huurhuis is kapot. Wat doet u het beste?",["Zelf een nieuwe kraan kopen en installeren","Contact opnemen met uw huisbaas/verhuurder","Wachten tot het probleem vanzelf overgaat"],1,"Grote reparaties in een huurhuis doet de verhuurder (huisbaas); kleine dingen doet u zelf.",[["verhuurder","de eigenaar van het huurhuis, ook wel huisbaas","房东"]]],
+["wonen","Uw huur is hoog en uw salaris is laag. Wat kunt u aanvragen bij de Belastingdienst?",["Huurtoeslag","Een hypotheek","Een vergunning"],0,"Bij hoge huur en laag salaris kun je huurtoeslag aanvragen bij de Belastingdienst.",[["huurtoeslag","geld terug voor huur bij laag inkomen","租房补贴"]]],
+["wonen","U heeft een probleem met uw huisbaas over onderhoud dat niet gedaan wordt. Wat doet u het beste?",["Niets doen","Contact opnemen met de huurcommissie","Direct verhuizen"],1,"Bij problemen met de huisbaas kun je contact opnemen met de huurcommissie.",[["huurcommissie","instantie die helpt bij problemen tussen huurder en verhuurder","租房纠纷委员会"]]],
+["wonen","In welke kleur container gooit u groente-, fruit- en tuinafval (GFT)?",["Grijs","Groen","Blauw"],1,"GFT-afval gaat in de groene container, ander afval in de grijze.",[["GFT","Groente, Fruit, Tuinafval","果蔬花园垃圾"]]],
+["wonen","Waar brengt u glas naartoe?",["De grijze container","Een glasbak","De GFT-bak"],1,"Glas gooi je in een speciale glasbak, niet bij het gewone afval.",[["glasbak","speciale bak voor glas","玻璃回收箱"]]],
+["wonen","Wat gebeurt er als u uw afval op de verkeerde dag buiten zet?",["Niets","U kunt een boete krijgen","U krijgt korting"],1,"Afval moet op vaste dagen buiten staan; anders kun je een boete krijgen.",[["afval scheiden","afval in de juiste container doen","垃圾分类"]]],
+["wonen","Wat is een sociale huurwoning?",["Een huis voor mensen met een laag inkomen","Een duur huis in de vrije sector","Een vakantiehuis"],0,"Sociale huurwoningen zijn voor mensen met een laag inkomen; de huur is niet hoog.",[["sociale huurwoning","huurwoning met lage huur voor lage inkomens","社会保障性租赁住房"]]],
+["wonen","Hoe schrijft u zich in voor een sociale huurwoning?",["Alleen bij de makelaar","Op internet","U krijgt automatisch een huis"],1,"Je moet jezelf online inschrijven, en soms lang wachten.",[["inschrijven","je aanmelden (bijv. voor een woning)","登记/注册"]]],
+["wonen","U maakt per ongeluk iets kapot bij een vriendin thuis. Welke verzekering dekt dit meestal?",["Een aansprakelijkheidsverzekering","Een zorgverzekering","Een autoverzekering"],0,"De aansprakelijkheidsverzekering betaalt als jij (per ongeluk) schade veroorzaakt bij iemand anders.",[["aansprakelijkheidsverzekering","verzekering voor schade die jij bij anderen veroorzaakt","责任保险"]]],
+["wonen","Is een opstalverzekering verplicht als u een koophuis met hypotheek heeft?",["Nee","Ja","Alleen bij een appartement"],1,"Om een hypotheek te krijgen moet je een opstal-/woonhuisverzekering hebben.",[["opstalverzekering","verzekering voor schade aan je koophuis","房屋保险"]]],
+["wonen","U wilt verhuizen uit uw huurhuis. Hoelang van tevoren moet u dit meestal aan uw huisbaas laten weten?",["2 maanden","2 weken","1 jaar"],0,"Meestal moet u minimaal 1-2 maanden van tevoren opzeggen (staat in uw huurcontract).",[["opzeggen","laten weten dat je stopt met huren","解约通知"]]],
+["wonen","Waar / Niet waar: kleine reparaties in een huurhuis (zoals een kapotte lamp) doet u meestal zelf.",["Waar","Niet waar"],0,"Waar — kleine reparaties zijn voor de huurder, grote reparaties voor de verhuurder.",[["kleine reparatie","klein onderhoud dat de huurder zelf doet","小型维修"]]],
+
+// ===== 5. Dienstverlening (dienst) =====
+["dienst","Vanaf welke leeftijd moet u altijd een identiteitsbewijs bij zich hebben?",["12 jaar","14 jaar","18 jaar"],1,"Vanaf 14 jaar moet je altijd een geldig identiteitsbewijs bij je hebben.",[["identiteitsbewijs","paspoort, ID-kaart, rijbewijs of verblijfsvergunning","身份证明文件"]]],
+["dienst","Uw portemonnee is gestolen. Wat doet u?",["Niets","Aangifte doen bij de politie","Wachten"],1,"Bij diefstal doe je aangifte bij de politie.",[["aangifte doen","officieel iets vertellen aan de politie","报案"]]],
+["dienst","Welk alarmnummer belt u bij een spoedgeval?",["0900-8844","112","0800-1234"],1,"112 is het alarmnummer voor politie, brandweer en ambulance.",[["alarmnummer","nummer voor noodgevallen (112)","报警电话"]]],
+["dienst","Wat is een BSN-nummer?",["Een bankrekeningnummer","Een Burgerservicenummer voor iedereen die in NL woont","Een ID-nummer voor auto's"],1,"Iedereen die in Nederland woont heeft een BSN (Burgerservicenummer, 9 cijfers).",[["BSN","Burgerservicenummer, nummer met 9 cijfers","公民服务号"]]],
+["dienst","Uw baby wordt geboren. Binnen hoeveel dagen moet u dit doorgeven aan de gemeente?",["3 dagen","3 weken","3 maanden"],0,"De geboorte van een kind moet je binnen 3 dagen bij de gemeente melden.",[["gemeente","stad of dorp, lokale overheid","市政府"]]],
+["dienst","Wat is een DigiD-code?",["Een pincode voor de bank","Een wachtwoord voor internetdiensten van de overheid","Een rijbewijs"],1,"Met DigiD log je in bij de Belastingdienst, gemeente, UWV, DUO, etc.",[["DigiD","wachtwoord/inlogcode voor overheidsdiensten online","数字身份认证码"]]],
+["dienst","Waarvoor kunt u geld lenen bij DUO?",["Voor het inburgeringsexamen of een studie","Om een huis te kopen","Om een auto te verzekeren"],0,"DUO leent geld voor inburgering (max €10.000) of studie.",[["DUO","instantie waar je geld kunt lenen voor school/inburgering","教育贷款机构"]]],
+["dienst","U slaagt 3 jaar niet voor het inburgeringsexamen. Wat kan er gebeuren?",["Niets","U kunt een boete krijgen","U krijgt extra geld"],1,"Je moet binnen 3 jaar slagen voor inburgering, anders krijg je een boete.",[["inburgeren","Nederlands leren en de Nederlandse maatschappij leren kennen","融入荷兰社会/入籍考试"]]],
+["dienst","Welke instantie beslist over verblijfsvergunningen?",["De gemeente","De IND","De Belastingdienst"],1,"De IND (Immigratie- en Naturalisatiedienst) beslist over verblijfsvergunningen.",[["IND","Immigratie- en Naturalisatiedienst","移民归化局"]]],
+["dienst","Na hoeveel jaar wonen in Nederland kunt u meestal de Nederlandse nationaliteit aanvragen?",["2 jaar","5 jaar","10 jaar"],1,"Na 5 jaar wonen in Nederland (of 3 jaar bij een Nederlandse partner) kun je naturaliseren.",[["naturalisatie","de Nederlandse nationaliteit aanvragen","入籍"]]],
+["dienst","Uw bankpas is gestolen. Wat doet u het beste?",["Niets","De bank bellen om de pas te blokkeren","Wachten tot volgende maand"],1,"Bij diefstal van je pinpas moet je die direct laten blokkeren bij de bank, en aangifte doen.",[["blokkeren","stoppen zodat niemand het meer kan gebruiken","冻结/挂失"]]],
+["dienst","Wat is een machtiging?",["Een schriftelijke toestemming voor automatisch betalen","Een boete","Een lening"],0,"Met een machtiging geef je toestemming voor automatisch betalen (incasso).",[["machtiging","toestemming geven, bijv. voor automatisch betalen","授权书"]]],
+["dienst","Waar kunt u gratis hulp krijgen bij juridische vragen?",["Nergens","Het Juridisch Loket","Alleen bij een (dure) advocaat"],1,"Het Juridisch Loket geeft gratis eerste hulp en advies.",[["Juridisch Loket","plek voor gratis juridische hulp","法律援助中心"]]],
+["dienst","Wie helpt gratis met formulieren en brieven, maar is geen advocaat?",["Een notaris","Een Sociaal Raadslid","Een makelaar"],1,"Sociale Raadslieden geven gratis informatie en advies, ze zijn geen advocaten.",[["Sociaal Raadslid","geeft gratis advies, geen advocaat","社会咨询员"]]],
+["dienst","Uw buurman is overleden. Wat kunt u het beste doen?",["U gaat naar de familie en condoleert hen","U gaat naar de familie en feliciteert hen","U doet niets, dat is niet uw zaak"],0,"Bij overlijden ga je naar de familie om te condoleren.",[["condoleren","medeleven tonen bij een overlijden","表示哀悼"]]],
+["dienst","U bent ontslagen en heeft geen werk meer. U wilt een werkloosheidsuitkering aanvragen. Waar gaat u naartoe?",["De gemeente","Het UWV","De Belastingdienst"],1,"Voor een WW-uitkering ga je naar het UWV.",[["UWV","instantie voor werk en uitkeringen","荷兰就业保险局"]]],
+["dienst","Op uw werk zegt een collega tegen u: 'Buitenlanders pakken al ons werk af.' Wat kunt u het beste doen?",["Niets doen, het komt vanzelf wel goed","Eerst zelf praten, en zo nodig met uw baas over deze discriminatie praten","Ruzie maken met de collega"],1,"Bij discriminatie praat je eerst zelf, en zo nodig met de chef/directeur; je mag ook altijd aangifte doen.",[["discriminatie","iemand slecht behandelen om geloof/afkomst/etc (verboden)","歧视"]]],
+["dienst","Waar / Niet waar: een advocaat is altijd gratis.",["Waar","Niet waar"],1,"Niet waar — een advocaat kost meestal geld; gratis hulp krijg je bij het Juridisch Loket of een Sociaal Raadslid.",[["advocaat","juridische hulp, meestal niet gratis","律师"]]],
+
+// ===== 6. Opvoeding/onderwijs (opvoeding) =====
+["opvoeding","Vanaf welke leeftijd moet een kind naar school (leerplicht)?",["4 jaar","5 jaar","6 jaar"],1,"Vanaf 5 jaar is een kind leerplichtig, al gaan veel kinderen al vanaf 4 jaar.",[["leerplicht","kinderen moeten verplicht naar school (5-16 jaar)","义务教育"]]],
+["opvoeding","Uw kind is 16 en heeft nog geen diploma. Moet het naar school?",["Nee, na 16 jaar hoeft het niet meer","Ja, tot het een startkwalificatie (VMBO-diploma of hoger) heeft","Nee, alleen tot 14 jaar"],1,"Tot je een startkwalificatie hebt (minimaal VMBO-diploma) moet je naar school, ook na je 16e.",[["VMBO-diploma","minimaal diploma nodig als startkwalificatie","职业预科文凭"]]],
+["opvoeding","Waar / Niet waar: ouders mogen hun kind slaan als straf.",["Waar","Niet waar"],1,"Niet waar — ouders mogen kinderen in Nederland niet slaan.",[["mishandeling","iemand veel pijn doen (slaan)","虐待"]]],
+["opvoeding","Wat is een consultatiebureau?",["Een school","Een plek waar de ontwikkeling van kinderen 0-4 jaar wordt gecontroleerd","Een kinderopvang"],1,"Het consultatiebureau controleert groei, ontwikkeling en geeft vaccinaties (0-4 jaar).",[["consultatiebureau","controleert baby's/peuters (groei, ontwikkeling, vaccinaties)","婴幼儿保健中心"]]],
+["opvoeding","Wat gebeurt er in groep 8 van de basisschool?",["Niets bijzonders","Kinderen krijgen een schooladvies (VMBO/HAVO/VWO)","Kinderen beginnen met lezen"],1,"In groep 8 krijgen kinderen een schooladvies en doen ze de Cito-toets.",[["Cito-toets","toets in groep 8 voor schooladvies","中学分流考试"]]],
+["opvoeding","Welk schoolniveau duurt het langst en leidt naar de universiteit?",["VMBO","HAVO","VWO"],2,"VWO duurt 6 jaar en leidt naar de universiteit.",[["VWO","hoogste niveau middelbare school, 6 jaar, naar universiteit","大学预科"]]],
+["opvoeding","Moet u lesgeld betalen voor uw kind op de basisschool?",["Ja, altijd","Nee, tot 18 jaar is onderwijs gratis","Alleen op de middelbare school"],1,"Tot 18 jaar is onderwijs gratis (geen lesgeld); wel soms een vrijwillige ouderbijdrage.",[["lesgeld","geld voor school (gratis tot 18 jaar)","学费"]]],
+["opvoeding","De school vraagt geld voor een schoolreisje (ouderbijdrage). Bent u verplicht dit te betalen?",["Ja, altijd verplicht","Nee, dit is niet verplicht","Ja, met een boete als u niet betaalt"],1,"De ouderbijdrage is niet verplicht, al vraagt de school er wel om.",[["ouderbijdrage","geld dat de school aan ouders vraagt (niet verplicht)","家长自愿捐款"]]],
+["opvoeding","Bij wie kunt u terecht als er ernstige problemen zijn met de opvoeding van uw kind?",["De politie","Bureau Jeugdzorg","De makelaar"],1,"Bureau Jeugdzorg helpt bij ernstige opvoedproblemen en geeft advies.",[["Bureau Jeugdzorg","hulp bij problemen met opvoeden van kinderen","青少年保护机构"]]],
+["opvoeding","Uw kind spreekt thuis geen Nederlands en loopt achter in taalontwikkeling. Wat kan helpen?",["Sporten bij een club","Naar de voorschool gaan","Niets, dat komt vanzelf goed"],1,"Voorschool is voor kinderen (2-4 jaar) die extra hulp nodig hebben met taal/ontwikkeling.",[["voorschool","school voor kinderen 2-4 jaar die achterlopen in ontwikkeling","学前班"]]],
+["opvoeding","Wat is kinderbijslag?",["Geld dat de regering geeft voor ieder kind tot 18 jaar","Een lening","Een boete"],0,"Kinderbijslag krijgt iedere ouder, elke 3 maanden via de SVB.",[["kinderbijslag","geld van de regering voor ieder kind tot 18 jaar","儿童补贴"]]],
+["opvoeding","In Nederland leren jongens en meisjes op school...",["Apart, in verschillende klassen","Samen, in dezelfde klas","Op andere scholen"],1,"Jongens en meisjes zitten in Nederland samen in één klas en leren dezelfde dingen.",[["gemengd onderwijs","jongens en meisjes leren samen","男女同校"]]],
+["opvoeding","Mevrouw Jansen wil dat haar kind 5 dagdelen per week naar de peuterspeelzaal gaat. Kan dat?",["Ja, dat kan altijd","Nee, een peuterspeelzaal is meestal maar 2 of 3 dagdelen per week","Nee, peuterspeelzalen bestaan niet meer"],1,"Een peuterspeelzaal is meestal maar 2 of 3 dagdelen per week, niet 5.",[["peuterspeelzaal","plek waar peuters (2-4 jaar) spelen en leren","幼儿游戏班"]]],
+["opvoeding","Een groeicurve in het groeiboekje van uw baby is belangrijk, omdat u daarmee kunt zien of:",["Uw kind goed groeit","Uw kind goed slaapt","Uw kind veel eet"],0,"De groeicurve laat zien of het kind gezond groeit (lengte/gewicht).",[["groeicurve","lijn in het groeiboekje die de groei van een kind laat zien","生长曲线"]]],
+["opvoeding","Waar / Niet waar: als kinderen op school overblijven in de middagpauze, eten ze op school.",["Waar","Niet waar"],0,"Waar — 'overblijven' betekent dat kinderen tussen de middag op school blijven eten.",[["overblijven","op school blijven tijdens de middagpauze","在校吃午餐(不回家)"]]],
+
+// ===== 7. Werken (werken) =====
+["werken","U bent werkloos geworden. Wat moet u snel doen?",["Niets","U inschrijven bij het UWV","Direct een nieuwe baan zoeken zonder hulp"],1,"Als je werkloos bent, moet je je snel inschrijven bij het UWV voor een uitkering.",[["UWV","instantie voor werk en uitkeringen","荷兰就业保险局"]]],
+["werken","Uw loonstrook laat een bruto salaris van €2.600 zien. Wat komt er ongeveer op uw bankrekening terecht?",["Meer dan €2.600","Precies €2.600","Minder dan €2.600 (na belasting)"],2,"Bruto salaris is vóór belasting; netto (wat op je rekening komt) is minder.",[["bruto salaris","totaal salaris, met belasting","税前工资"],["netto salaris","wat je echt krijgt, zonder belasting","税后工资"]]],
+["werken","U heeft een nieuwe baan met een proeftijd van 1 maand. Wat betekent dit?",["De baan is meteen vast","U en de werkgever kunnen in deze periode het werk uitproberen en snel stoppen","U krijgt in deze maand geen salaris"],1,"In de proeftijd kunnen werknemer én werkgever het werk uitproberen en er snel mee stoppen.",[["proeftijd","periode om het werk te proberen","试用期"]]],
+["werken","Wat gebeurt er als u zwart werkt?",["Niets, het is toegestaan","Het is verboden, u betaalt dan geen belasting","U krijgt automatisch een bonus"],1,"Zwart werken (zonder belasting te betalen) is verboden in Nederland.",[["zwart werk","werken zonder belasting te betalen (verboden)","黑工"]]],
+["werken","Wat is een cao?",["Een contract voor 1 persoon","Afspraken tussen alle werkgevers en werknemers in 1 sector","Een uitkering"],1,"In een cao staan afspraken over salaris en werk voor een hele sector.",[["cao","collectieve afspraken tussen werkgevers en werknemers","集体劳动协议"]]],
+["werken","Waarvoor dient een sollicitatiebrief?",["Om ontslag te nemen","Om te laten zien waarom u de baan graag wilt","Om vakantie aan te vragen"],1,"Een sollicitatiebrief schrijf je om te laten zien waarom je die baan wilt, samen met je CV.",[["sollicitatiebrief","brief om te solliciteren naar een baan","求职信"]]],
+["werken","Een bedrijf heeft meer dan 50 werknemers. Wat moet dit bedrijf verplicht hebben?",["Een OR (Ondernemingsraad)","Een vakbond","Een advocaat"],0,"Bedrijven met meer dan 50 werknemers moeten een Ondernemingsraad (OR) hebben.",[["OR","Ondernemingsraad, groep werknemers die meebeslist","职工委员会"]]],
+["werken","Op uw werk is een collega die discrimineert. Hij zegt bijvoorbeeld tegen u: 'Buitenlanders pakken al ons werk af.' Wat kunt u het beste doen?",["Niets doen, het komt vanzelf wel goed","Met uw baas praten","Ruzie maken met uw collega"],1,"Bij discriminatie is het beste om er (eventueel na een eigen gesprek) met uw leidinggevende over te praten.",[["discriminatie","iemand slecht behandelen om geloof/afkomst/etc (verboden)","歧视"]]],
+["werken","Wat is een WW-uitkering?",["Geld voor mensen die ziek zijn","Geld voor mensen die werkloos zijn en genoeg gewerkt hebben","Een pensioen"],1,"WW-uitkering is voor mensen die werkloos zijn na minstens een halfjaar werk.",[["WW-uitkering","uitkering bij werkloosheid","失业保险金"]]],
+["werken","Wat is een uitzendbureau?",["Een bedrijf dat cursussen geeft","Een bedrijf dat tijdelijk werk regelt","De Belastingdienst"],1,"Een uitzendbureau zoekt tijdelijk werk voor je en betaalt je salaris.",[["uitzendbureau","bedrijf dat tijdelijk werk regelt","劳务派遣公司"]]],
+["werken","Wie betaalt uw salaris?",["Uzelf","De werkgever","De vakbond"],1,"De werkgever (de baas) betaalt het salaris aan de werknemer.",[["werkgever","de baas, betaalt salaris","雇主"]]],
+["werken","Wat is vrijwilligerswerk?",["Werk met een hoog salaris","Werk zonder salaris, goed voor ervaring","Werk met een vast contract"],1,"Vrijwilligerswerk doe je zonder salaris, maar het is goed voor ervaring.",[["vrijwilligerswerk","werken zonder salaris","志愿工作"]]],
+["werken","U wilt een eigen bedrijf starten. Waar moet u zich verplicht inschrijven?",["UWV","Kamer van Koophandel","IND"],1,"Bij de Kamer van Koophandel schrijf je je bedrijf in.",[["Kamer van Koophandel","organisatie die bedrijven helpt en controleert","商会"]]],
+["werken","Elk bedrijf moet zich houden aan de Arbowet. Wat is hierin een belangrijke regel?",["Elke werknemer moet veilig kunnen werken","Elke werknemer moet werkervaring hebben","Elke werknemer moet werkkleding dragen"],0,"De Arbowet gaat vooral over gezond en veilig kunnen werken.",[["Arbowet","wet over gezond en veilig werken","劳动安全法"]]],
+["werken","'Iemand is arbeidsongeschikt' betekent:",["Iemand kan nooit meer werken","Iemand is niet gezond genoeg om (op dit moment) te kunnen werken","Iemand doet zijn werk niet goed"],1,"Arbeidsongeschikt betekent dat iemand door gezondheidsproblemen niet kan werken.",[["arbeidsongeschikt","niet kunnen werken door gezondheidsproblemen","丧失劳动能力"]]],
+["werken","Waar / Niet waar: in de cao staan afspraken voor alle werknemers in een sector, niet alleen voor u persoonlijk.",["Waar","Niet waar"],0,"Waar — een cao geldt voor de hele sector, niet voor één individuele werknemer.",[["cao","collectieve afspraken tussen werkgevers en werknemers","集体劳动协议"]]],
+
+// ===== 8. Samenleven (samenleven) =====
+["samenleven","Zijn homoseksuele relaties geaccepteerd in Nederland?",["Nee, verboden","Ja, geaccepteerd","Alleen in sommige provincies"],1,"Homoseksualiteit is geaccepteerd in Nederland, al denken niet alle mensen er hetzelfde over.",[["homoseksueel","2 mannen of 2 vrouwen die een relatie hebben","同性恋"]]],
+["samenleven","Sinds welk jaar kunnen 2 mannen of 2 vrouwen in Nederland trouwen?",["1990","2001","2010"],1,"Sinds 2001 kunnen mensen van hetzelfde geslacht trouwen in Nederland.",[["homohuwelijk","huwelijk tussen 2 mannen of 2 vrouwen (sinds 2001)","同性婚姻"]]],
+["samenleven","Is discriminatie toegestaan in Nederland?",["Ja, soms","Nee, het is verboden","Alleen op het werk"],1,"Discriminatie is verboden volgens de grondwet.",[["discriminatie","mensen ongelijk behandelen, verboden","歧视"]]],
+["samenleven","U wordt gediscrimineerd. Wat kunt u doen?",["Niets","Een klacht indienen of aangifte doen bij de politie","Alleen wachten"],1,"Bij discriminatie kun je een klacht indienen of aangifte doen bij de politie.",[["klacht indienen","officieel bezwaar maken","投诉"]]],
+["samenleven","Tot hoeveel weken zwangerschap mag abortus in Nederland?",["12 weken","24 weken","Altijd toegestaan, geen limiet"],1,"Abortus mag tot 24 weken zwangerschap.",[["abortus","een zwangerschap laten stoppen","堕胎"]]],
+["samenleven","Wat is euthanasie?",["Een ziekte","Hulp bij doodgaan als iemand dat zelf wil en veel pijn heeft","Een operatie"],1,"Euthanasie is hulp bij doodgaan, alleen als de patiënt het zelf wil.",[["euthanasie","hulp bij doodgaan bij ernstige pijn, alleen op eigen verzoek","安乐死"]]],
+["samenleven","Mag een man zijn vrouw slaan?",["Soms, bij ruzie","Nee, mishandeling is verboden","Ja, als excuus"],1,"Mishandeling (slaan) is altijd verboden, ook tussen partners.",[["mishandeling","iemand slaan/pijn doen","家暴/虐待"]]],
+["samenleven","Is vrouwenbesnijdenis toegestaan in Nederland?",["Ja","Nee, het is verboden","Alleen met toestemming"],1,"Vrouwenbesnijdenis is strafbaar in Nederland.",[["besnijdenis","snijden bij de vagina (bij vrouwen verboden in NL)","割礼"]]],
+["samenleven","Wat gebeurt er als iemand seks heeft met iemand onder de 16 jaar?",["Niets, het mag","Het is strafbaar","Het mag met toestemming van de ouders"],1,"Seks met iemand onder de 16 jaar is strafbaar, ook met wederzijdse instemming.",[["strafbaar","tegen de wet, je kunt gestraft worden","可被判刑的"]]],
+["samenleven","Hebben mannen en vrouwen in Nederland dezelfde rechten?",["Nee","Ja","Alleen op het werk"],1,"Mannen en vrouwen zijn gelijk voor de wet en hebben dezelfde rechten.",[["gelijke rechten","mannen en vrouwen hebben dezelfde rechten","男女平等权利"]]],
+["samenleven","Wat betekent 'vrijheid van meningsuiting'?",["Je mag alles doen","Je mag zeggen wat je denkt, ook als anderen het er niet mee eens zijn","Alleen de regering mag praten"],1,"Vrijheid van meningsuiting staat in de grondwet.",[["vrijheid van meningsuiting","het recht om te zeggen wat je denkt","言论自由"]]],
+["samenleven","Waar kunt u hulp krijgen bij (vermoeden van) kindermishandeling?",["Nergens","Bij de huisarts, www.amk-nederland.nl, of de politie","Alleen bij de buren"],1,"Bij (vermoeden van) mishandeling kun je praten met de huisarts of het AMK bellen.",[["kindermishandeling","een kind veel pijn doen (slaan, verwaarlozen)","虐待儿童"]]],
+["samenleven","In Nederland gaan relatief veel huwelijken uit elkaar. Ongeveer hoeveel?",["1 op de 10","1 op de 3","Bijna geen"],1,"Ongeveer 1 op de 3 huwelijken in Nederland eindigt in een scheiding.",[["scheiden","het huwelijk beëindigen","离婚"]]],
+["samenleven","Mag u in Nederland zelf uw geloof kiezen?",["Nee","Ja, vrijheid van godsdienst","Alleen christelijk"],1,"Vrijheid van godsdienst betekent dat je zelf je geloof mag kiezen (of geen geloof).",[["vrijheid van godsdienst","zelf je geloof mogen kiezen","宗教自由"]]],
+["samenleven","In de zomer draagt u op straat een korte broek en een T-shirt met blote armen. Is dit normaal in Nederland?",["Nee, dat mag niet","Ja, dat is heel normaal","Alleen voor jongeren"],1,"Dit is heel normaal en betekent niets over iemands bedoelingen.",[["blote armen/benen","onbedekte huid, in NL normaal bij warm weer","裸露的手臂/腿(在荷兰很正常)"]]],
+["samenleven","Waar / Niet waar: in Nederland gaan de meeste huwelijken nooit scheiden.",["Waar","Niet waar"],1,"Niet waar — ongeveer 1 op de 3 huwelijken eindigt in scheiding.",[["scheiden","het huwelijk beëindigen","离婚"]]],
+
+// ===== 9. Geschiedenis (geschiedenis) =====
+["geschiedenis","Tegen wie streden de Nederlanders in de Tachtigjarige Oorlog?",["Duitsland","Spanje","Frankrijk"],1,"De Tachtigjarige Oorlog (1568-1648) was tegen Spanje.",[["Tachtigjarige Oorlog","oorlog tegen Spanje, 1568-1648","八十年战争"]]],
+["geschiedenis","Wie was Willem van Oranje?",["Een koning van Spanje","Een politieke leider die streed tegen Spanje","Een Duitse generaal"],1,"Willem van Oranje was de politieke leider in de strijd tegen Spanje.",[["Willem van Oranje","politieke leider tegen Spanje, 'Vader des Vaderlands'","奥兰治的威廉(荷兰国父)"]]],
+["geschiedenis","Waarom heet Willem van Oranje 'Oranje'?",["Hij hield van de kleur oranje","De stad Oranje in Frankrijk was van hem","Hij won een wedstrijd genaamd Oranje"],1,"Hij kreeg de naam 'Oranje' naar de stad Orange in Frankrijk, die van hem was.",[["Oranje","kleur van Nederland, komt van de naam van Willem van Oranje","橙色(荷兰国色)"]]],
+["geschiedenis","In welke eeuw was de Gouden Eeuw?",["16e eeuw","17e eeuw","18e eeuw"],1,"De Gouden Eeuw was de 17e eeuw (1600-1700), toen Nederland erg rijk was.",[["Gouden Eeuw","17e eeuw, Nederland was erg rijk door handel","荷兰黄金时代"]]],
+["geschiedenis","Waardoor werd Nederland rijk in de Gouden Eeuw?",["Landbouw","Handel (VOC, specerijen)","Toerisme"],1,"Door handel (VOC, specerijen, slaven) werd Nederland rijk in de Gouden Eeuw.",[["VOC","handelsbedrijf, handelde met Azië in de Gouden Eeuw","荷兰东印度公司"]]],
+["geschiedenis","Wanneer werd Nederland een koninkrijk?",["1648","1814","1900"],1,"In 1814 werd Nederland een koninkrijk met Willem I als koning.",[["koninkrijk","land met een koning als staatshoofd","王国"]]],
+["geschiedenis","Waar / Niet waar: Nederland werd in 1814 een koninkrijk.",["Waar","Niet waar"],0,"Waar — in 1814 werd Nederland een koninkrijk.",[["koninkrijk","land met een koning als staatshoofd","王国"]]],
+["geschiedenis","Wie was Anne Frank?",["Een koningin","Een Joods meisje dat moest onderduiken in de Tweede Wereldoorlog","Een politica"],1,"Anne Frank was een Joods meisje dat 2 jaar ondergedoken zat in het Achterhuis in Amsterdam.",[["onderduiken","je verstoppen zodat niemand je vindt","躲藏(二战期间犹太人躲避迫害)"]]],
+["geschiedenis","Wat gebeurde er op 5 mei 1945?",["Begin van de oorlog","Nederland werd bevrijd","De Gouden Eeuw begon"],1,"Op 5 mei 1945 werd Nederland bevrijd, het einde van de Tweede Wereldoorlog.",[["bevrijd","vrij zijn, einde van de bezetting","解放"]]],
+["geschiedenis","Wat vieren Nederlanders op 4 mei?",["Bevrijdingsdag","Dodenherdenking","Koningsdag"],1,"4 mei is Dodenherdenking, om 20:00 uur 2 minuten stilte.",[["Dodenherdenking","4 mei, herdenken van de doden uit de oorlog","阵亡将士纪念日"]]],
+["geschiedenis","Wanneer kregen vrouwen in Nederland stemrecht?",["1900","1919","1848"],1,"Vrouwen kregen stemrecht in 1919; mannen al in 1917.",[["stemrecht","het recht om te mogen stemmen","选举权"]]],
+["geschiedenis","Wie was Aletta Jacobs?",["De eerste vrouwelijke minister","De eerste vrouw die in Nederland dokter werd","Een koningin"],1,"Aletta Jacobs werd in 1871 de eerste vrouwelijke dokter van Nederland.",[["Aletta Jacobs","eerste vrouwelijke dokter van Nederland","荷兰第一位女医生"]]],
+["geschiedenis","Waarom kwamen er rond 1970 'gastarbeiders' naar Nederland?",["Vanwege oorlog","Er was veel werk en te weinig mensen","Voor studie"],1,"Rond 1970 ging het goed met de economie; er kwamen gastarbeiders uit o.a. Turkije en Marokko om te werken.",[["gastarbeider","buitenlander die kwam werken (o.a. rond 1970)","客籍工人"]]],
+["geschiedenis","Wat gebeurde er in 1953?",["Een grote overstroming","De Gouden Eeuw","Het einde van de monarchie"],0,"In 1953 was er een grote overstroming; hierna werd het Deltaplan gemaakt.",[["overstroming","water komt over het land (1953: 1800 doden)","洪水"],["Deltaplan","plan met dijken en dammen tegen overstromingen","三角洲工程(防洪计划)"]]],
+["geschiedenis","In welk jaar werd de Euro ingevoerd in Nederland?",["1990","2002","1945"],1,"Sinds 2002 betalen mensen in Nederland met de Euro.",[["Euro","munt van de Europese Unie, sinds 2002 in NL","欧元"]]],
+
+// ===== 10. Politiek (politiek) =====
+["politiek","Hoe vaak mogen Nederlanders stemmen voor de Tweede Kamer?",["Elk jaar","Elke 4 jaar","Elke 2 jaar"],1,"Elke 4 jaar mogen Nederlanders stemmen voor de Tweede Kamer.",[["Tweede Kamer","150 gekozen leden die over wetten stemmen","荷兰众议院"]]],
+["politiek","Uit hoeveel leden bestaat de Tweede Kamer?",["100","150","75"],1,"De Tweede Kamer heeft 150 zetels/leden; de Eerste Kamer heeft 75 leden.",[["zetel","plaats/stoel in het parlement","议席"]]],
+["politiek","Wie is het staatshoofd van Nederland?",["De minister-president","De koning","De burgemeester"],1,"De koning is het staatshoofd, maar heeft weinig macht.",[["staatshoofd","de hoogste officiële persoon van een land","国家元首"]]],
+["politiek","Heeft de koning veel macht in Nederland?",["Ja, heel veel","Nee, weinig macht","Ja, alle macht"],1,"De koning heeft weinig macht; het parlement en de ministers nemen de beslissingen.",[["macht","invloed en beslissingsbevoegdheid","权力"]]],
+["politiek","Waar / Niet waar: de koning mag zelf beslissen welke wetten er in Nederland komen.",["Waar","Niet waar"],1,"Niet waar — de koning heeft weinig macht; het parlement en de regering maken samen de wetten.",[["wet","officiële regel die voor iedereen geldt","法律"]]],
+["politiek","Wat gebeurt er op Prinsjesdag?",["Verkiezingen","De koning leest de troonrede voor","De koning wordt gekozen"],1,"Op Prinsjesdag leest de koning de troonrede voor met de plannen van de regering.",[["troonrede","toespraak van de koning met de plannen van de regering","王座致辞(施政演说)"]]],
+["politiek","Wie is de leider van een gemeente?",["De commissaris van de Koning","De burgemeester","De minister-president"],1,"De burgemeester is de leider van de gemeenteraad.",[["burgemeester","leider van een gemeente","市长"]]],
+["politiek","Wie is de leider van een provincie?",["De burgemeester","De commissaris van de Koning","De minister-president"],1,"De commissaris van de Koning is de leider van een provincie (Provinciale Staten).",[["commissaris van de Koning","leider van een provincie","省长"]]],
+["politiek","Wat zijn de drie soorten macht (trias politica)?",["Regering, parlement, rechters","Koning, politie, leger","Links, rechts, midden"],0,"De drie machten zijn: regering (uitvoerend), parlement (wetgevend), rechters (rechterlijk).",[["trias politica","scheiding van de 3 machten: regering, parlement, rechters","三权分立"]]],
+["politiek","Mag de regering zeggen wat een rechter moet beslissen?",["Ja","Nee, scheiding van machten","Alleen bij grote zaken"],1,"De drie machten werken apart van elkaar; de regering bemoeit zich niet met rechters.",[["scheiding van machten","regering, parlement en rechters werken onafhankelijk van elkaar","权力分立"]]],
+["politiek","Wat is een referendum?",["Een gewone verkiezing","Een speciale verkiezing waarbij u alleen 'ja' of 'nee' kunt stemmen","Een demonstratie"],1,"Bij een referendum stem je alleen 'ja' of 'nee' over één specifiek onderwerp.",[["referendum","speciale verkiezing, alleen ja/nee stemmen","公投"]]],
+["politiek","Een politieke partij krijgt de meeste stemmen bij de verkiezingen. Wat gebeurt er meestal?",["Die partij krijgt alle macht","Die partij levert vaak de minister-president en vormt samen met anderen een regering","Er gebeurt niets"],1,"De grootste partij levert meestal de minister-president; partijen vormen samen een coalitie/regering.",[["regeerakkoord","plan van de nieuwe regering voor de komende 4 jaar","执政协议"]]],
+["politiek","Wat is een linkse partij?",["Vindt dat rijken meer belasting moeten betalen, verschil tussen arm en rijk moet kleiner","Vindt dat iedereen voor zichzelf moet zorgen","Wil geen belasting"],0,"Linkse partijen willen dat het verschil tussen arm en rijk kleiner wordt.",[["links","politieke richting: kleiner verschil arm/rijk, meer belasting voor rijken","左翼政治"],["rechts","politieke richting: mensen zorgen zelf voor zichzelf, minder belasting","右翼政治"]]],
+["politiek","'Vrijheid van meningsuiting' staat in welk document?",["De grondwet","Een wet van de EU","Een regel van de kerk"],0,"Vrijheid van meningsuiting staat in de Nederlandse grondwet.",[["grondwet","belangrijkste regels van Nederland, gemaakt in 1815","宪法"]]],
+["politiek","U bent het niet eens met een beslissing van de regering. Wat kunt u doen?",["Niets, dat mag niet","Protesteren, demonstreren of handtekeningen ophalen","Alleen stemmen"],1,"In een democratie mag je protesteren: demonstreren, staken of handtekeningen ophalen.",[["protesteren","laten zien dat je het ergens niet mee eens bent","抗议"]]],
+["politiek","Er komt een nieuw wetsvoorstel. Eerst stemt de Tweede Kamer erover, daarna de Eerste Kamer. Waarom controleert de Eerste Kamer de wet nog een keer?",["Om te kijken of de wet goed en volgens de regels tot stand kwam","Om de wet helemaal opnieuw te schrijven","Om te beslissen wie de nieuwe minister-president wordt"],0,"De Eerste Kamer controleert of een wet zorgvuldig en volgens de regels gemaakt is.",[["Eerste Kamer","controleert wetten die de Tweede Kamer heeft goedgekeurd","荷兰参议院"]]]
+];
+
+const QUESTIONS = RAW.map((r,i)=>({
+  id:i, chapter:r[0], q:r[1], options:r[2], correct:r[3], explain:r[4], vocab:r[5]
+}));
+
+/* ---------------- STATE / STORAGE ---------------- */
+const LS_KEY = "knm_cram_state_v2";
+function loadState(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return { wrongIds:{}, vocab:{}, attempts:0, correctCount:0, chapterStats:{}, bestExam:null };
+}
+function saveState(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+let state = loadState();
+if(!state.bestExam) state.bestExam = null;
+
+/* ---------------- APP LOGIC ---------------- */
+let session = null; // {ids:[], idx:0, correct:0, results:[], mode, startTime, deadline}
+let examInterval = null;
+const app = document.getElementById('app');
+
+function shuffle(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+function clearExamTimer(){ if(examInterval){ clearInterval(examInterval); examInterval=null; } }
+const OPT_LETTERS = ["A","B","C","D"];
+
+function startSession(ids, mode){
+  clearExamTimer();
+  let finalIds = shuffle(ids);
+  if(mode==='exam') finalIds = finalIds.slice(0, EXAM_TOTAL);
+  session = { ids: finalIds, idx:0, correct:0, results:[], mode, startTime:Date.now() };
+  if(mode==='exam'){
+    session.deadline = Date.now() + EXAM_MINUTES*60*1000;
+    startExamTimer();
+  }
+  renderQuiz();
+}
+
+function startExamTimer(){
+  clearExamTimer();
+  examInterval = setInterval(()=>{
+    if(!session || session.mode!=='exam'){ clearExamTimer(); return; }
+    const remain = session.deadline - Date.now();
+    const el = document.getElementById('examTimer');
+    if(remain<=0){
+      clearExamTimer();
+      alert('⏰ 时间到！本次模拟考试自动交卷。');
+      renderResult();
+      return;
+    }
+    if(el){
+      const m = Math.floor(remain/60000);
+      const s = Math.floor((remain%60000)/1000);
+      el.textContent = `⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      if(remain < 5*60*1000) el.style.color = 'var(--bad)';
+    }
+  }, 1000);
+}
+
+function chapterCounts(){
+  const counts = {};
+  Object.keys(CH).forEach(c=>counts[c]=0);
+  QUESTIONS.forEach(q=>counts[q.chapter]++);
+  return counts;
+}
+
+function wrongCount(){ return Object.keys(state.wrongIds).length; }
+function vocabCount(){ return Object.keys(state.vocab).length; }
+
+function renderHome(){
+  clearExamTimer();
+  const acc = state.attempts ? Math.round(100*state.correctCount/state.attempts) : 0;
+  app.innerHTML = `
+    <div class="brandline"><h1>🇳🇱 荷村上岸计划</h1><span class="tag-beta">KNM 场景题实战版</span></div>
+    <div class="sub">${QUESTIONS.length} 道场景化模拟题 · 覆盖 KNM 全部10大主题 · 3选项还原真实考试手感<br>答错的题会自动收进"生词本",考前统一复习。</div>
+
+    <div class="disclaimer">⚠️ <b>非官方说明：</b>本站是根据官方复习资料《Welkom in Nederland》、公开练习题风格与个人考试经验整理的<b>非官方模拟题库</b>，不隶属于 DUO / 荷兰政府，题目和真实考试可能存在出入，仅供复习参考，请以官方资料为准。发现错误欢迎在评论区指正 🙏</div>
+
+    <div class="card">
+      <div class="stat">
+        <div><b>${state.attempts}</b><span>已作答</span></div>
+        <div><b>${acc}%</b><span>正确率</span></div>
+        <div><b>${wrongCount()}</b><span>错题数</span></div>
+        <div><b>${vocabCount()}</b><span>生词已收集</span></div>
+      </div>
+      ${state.bestExam ? `<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.82rem;color:var(--sub);">🏆 模拟考最佳成绩：<b style="color:${state.bestExam.correct>=EXAM_PASS?'var(--good)':'var(--bad)'}">${state.bestExam.correct}/${state.bestExam.total}</b>（${state.bestExam.correct>=EXAM_PASS?'通过':'未过线'}） · ${state.bestExam.date}</div>` : ''}
+    </div>
+
+    <button class="btn hero" onclick="goExamIntro()">
+      <div class="big">📝 真实考场模拟</div>
+      <div class="d">45题 · 每题3选项(A/B/C) · 倒计时40分钟 · 答对27题及格 —— 完整还原真实KNM考试节奏</div>
+    </button>
+
+    <div class="grid" style="margin-top:14px;">
+      <button class="btn primary" onclick="goFullPractice()">
+        🔥 全库地毯式刷题
+        <div class="d">${QUESTIONS.length} 题随机顺序，无时间限制</div>
+      </button>
+      <button class="btn" onclick="goWrongOnly()" ${wrongCount()===0?'disabled style="opacity:.5"':''}>
+        🎯 只练错题 (${wrongCount()})
+        <div class="d">针对性攻克薄弱题目</div>
+      </button>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <h2>按章节练习</h2>
+      <div class="chapterlist" id="chapterlist"></div>
+    </div>
+
+    <div class="grid" style="margin-top:4px;">
+      <button class="btn" onclick="goVocab()">
+        📖 生词本 (${vocabCount()})
+        <div class="d">自动归纳的错题相关荷兰语生词</div>
+      </button>
+      <button class="btn" onclick="goStats()">
+        📊 学习统计
+        <div class="d">查看各章节掌握情况</div>
+      </button>
+    </div>
+
+    ${state.attempts>0 ? `<div style="text-align:center;margin-top:18px;"><button class="clearlink" onclick="resetAll()">清空所有记录，重新开始</button></div>` : ''}
+
+    <div class="footer-credit">
+      荷村上岸计划 · 由荷漂网友整理的 KNM 非官方练习题库<br>
+      内容基于官方复习资料 + 社区经验整理，仅供个人复习使用，请勿商用转载<br>
+      关注小红书 @你的小红书号 看更多荷兰语学习日常
+    </div>
+  `;
+  const counts = chapterCounts();
+  const list = document.getElementById('chapterlist');
+  Object.keys(CH).forEach(c=>{
+    const row = document.createElement('div');
+    row.className='chaprow';
+    const cs = state.chapterStats[c] || {a:0,c:0};
+    row.innerHTML = `
+      <div>
+        <div class="name">${CH[c].icon} ${CH[c].name}</div>
+        <div class="meta">${counts[c]} 题${cs.a? ` · 已答${cs.a}题，正确${cs.c}题`:''}</div>
+      </div>
+      <button onclick="goChapter('${c}')">练习</button>
+    `;
+    list.appendChild(row);
+  });
+}
+
+function goFullPractice(){ startSession(QUESTIONS.map(q=>q.id), 'full'); }
+function goChapter(c){ startSession(QUESTIONS.filter(q=>q.chapter===c).map(q=>q.id), 'chapter:'+c); }
+function goWrongOnly(){ startSession(Object.keys(state.wrongIds).map(Number), 'wrong'); }
+
+function goExamIntro(){
+  app.innerHTML = `
+    <div class="topbar"><button class="back" onclick="renderHome()">← 返回首页</button></div>
+    <h1>📝 真实考场模拟</h1>
+    <div class="card">
+      <div class="sub" style="margin-bottom:12px;">这个模式完全还原真实 KNM 考试的节奏，帮你提前适应考场压力：</div>
+      <ul class="rulelist">
+        <li>共 <b>${EXAM_TOTAL} 题</b>，从题库随机抽取</li>
+        <li>每题 <b>3 个选项 (A/B/C)</b>，选一个最佳答案</li>
+        <li>倒计时 <b>${EXAM_MINUTES} 分钟</b>，时间到自动交卷</li>
+        <li>答对 <b>${EXAM_PASS} 题（含）以上</b>算通过，和真实考试及格线一致</li>
+        <li>点击选项后会立刻显示对错和解析，不影响计时——真实考场没有解析，这里是为了让你边练边学</li>
+      </ul>
+    </div>
+    <button class="btn hero" onclick="beginExam()">
+      <div class="big">🚀 开始计时，进入模拟考场</div>
+      <div class="d">点击后立刻开始倒计时，请确保接下来有整块时间</div>
+    </button>
+  `;
+}
+function beginExam(){ startSession(QUESTIONS.map(q=>q.id), 'exam'); }
+
+function renderQuiz(){
+  if(session.idx >= session.ids.length){ renderResult(); return; }
+  const q = QUESTIONS[session.ids[session.idx]];
+  const pct = Math.round(100*session.idx/session.ids.length);
+  const isExam = session.mode==='exam';
+  app.innerHTML = `
+    <div class="topbar">
+      <button class="back" onclick="confirmExit()">← 退出</button>
+      ${isExam ? `<span class="timer" id="examTimer">⏱ --:--</span>` : `<span class="pill">${CH[q.chapter].icon} ${CH[q.chapter].name.replace(/^\d+\.\s*/,'')}</span>`}
+    </div>
+    <div class="progressbar"><div style="width:${pct}%"></div></div>
+    <div class="qmeta"><span>第 ${session.idx+1} / ${session.ids.length} 题${isExam? ` · ${CH[q.chapter].icon}${CH[q.chapter].name.replace(/^\d+\.\s*/,'')}`:''}</span><span>本轮答对 ${session.correct}</span></div>
+    <div class="card">
+      <div class="qtext">${q.q}</div>
+      <div id="opts"></div>
+      <div class="explain" id="explain"></div>
+    </div>
+    <div class="footer-actions" id="footerActions" style="display:none;">
+      <button class="btn primary" onclick="nextQuestion()">下一题 →</button>
+    </div>
+  `;
+  if(isExam){
+    const el = document.getElementById('examTimer');
+    const remain = session.deadline - Date.now();
+    const m = Math.max(0,Math.floor(remain/60000));
+    const s = Math.max(0,Math.floor((remain%60000)/1000));
+    el.textContent = `⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if(remain < 5*60*1000) el.style.color = 'var(--bad)';
+  }
+  const optsDiv = document.getElementById('opts');
+  q.options.forEach((opt,i)=>{
+    const b = document.createElement('button');
+    b.className='opt';
+    b.innerHTML = `<span class="oletter">${OPT_LETTERS[i]}</span>${opt}`;
+    b.onclick = ()=>answer(q, i, b);
+    optsDiv.appendChild(b);
+  });
+}
+
+function answer(q, chosenIdx, btnEl){
+  const opts = document.querySelectorAll('#opts .opt');
+  opts.forEach(b=>b.disabled=true);
+  const isCorrect = chosenIdx === q.correct;
+  opts[q.correct].classList.add('correct');
+  if(!isCorrect) btnEl.classList.add('wrong');
+
+  session.results.push({qid:q.id, correct:isCorrect, chosen:chosenIdx});
+  if(isCorrect) session.correct++;
+
+  state.attempts++;
+  if(isCorrect) state.correctCount++;
+  if(!state.chapterStats[q.chapter]) state.chapterStats[q.chapter] = {a:0,c:0};
+  state.chapterStats[q.chapter].a++;
+  if(isCorrect) state.chapterStats[q.chapter].c++;
+
+  if(!isCorrect){
+    state.wrongIds[q.id] = true;
+    q.vocab.forEach(([term,def,zh])=>{
+      state.vocab[term] = {def, zh, from: q.q};
+    });
+  } else {
+    delete state.wrongIds[q.id];
+  }
+  saveState();
+
+  const ex = document.getElementById('explain');
+  ex.classList.add('show');
+  let vocabHtml = '';
+  if(q.vocab && q.vocab.length){
+    vocabHtml = '<div style="margin-top:8px;">' + q.vocab.map(v=>`<span class="vocabtag">${v[0]} — ${v[2]}</span>`).join('') + '</div>';
+  }
+  ex.innerHTML = `${isCorrect?'✅ <b>答对了！</b>':'❌ <b>答错了</b> — 正确答案已高亮'}<br>${q.explain}${!isCorrect?vocabHtml+'<div style="margin-top:6px;color:var(--sub);font-size:.78rem;">相关生词已自动加入生词本</div>':''}`;
+  document.getElementById('footerActions').style.display='flex';
+}
+
+function nextQuestion(){ session.idx++; renderQuiz(); }
+
+function confirmExit(){
+  if(session && session.mode==='exam' && session.idx < session.ids.length){
+    if(!confirm('确定要退出模拟考试吗？本次不会被记为完整成绩。')) return;
+  }
+  clearExamTimer();
+  session=null;
+  renderHome();
+}
+
+function renderResult(){
+  clearExamTimer();
+  const total = session.ids.length;
+  const correct = session.correct;
+  const pct = total? Math.round(100*correct/total):0;
+  const wrong = session.results.filter(r=>!r.correct);
+  const isExam = session.mode==='exam';
+  let passBanner = '';
+  if(isExam){
+    const passed = correct >= EXAM_PASS;
+    if(!state.bestExam || correct > state.bestExam.correct){
+      state.bestExam = { correct, total, date: new Date().toLocaleString('zh-CN',{hour12:false}) };
+      saveState();
+    }
+    passBanner = `<div class="passbanner ${passed?'pass':'fail'}">${passed? '✅ 通过！达到及格线 27/45':'❌ 未达到及格线（需要 27/45）'}</div>`;
+  }
+  app.innerHTML = `
+    <div class="topbar"><button class="back" onclick="renderHome()">← 返回首页</button></div>
+    ${passBanner}
+    <div class="summarybig">
+      <div class="num">${correct}/${total}</div>
+      <div class="lbl">${isExam? '模拟考成绩':'本轮正确率'} ${isExam?'':`· ${pct}%`}</div>
+    </div>
+    <div class="grid">
+      <button class="btn primary" onclick="restartSame()">🔁 ${isExam?'再模拟一次':'再来一轮同样的题'}</button>
+      <button class="btn" onclick="goVocab()">📖 查看生词本 (${vocabCount()})</button>
+    </div>
+    ${wrong.length? `
+    <div class="card" style="margin-top:16px;">
+      <h2>本轮错题回顾 (${wrong.length})</h2>
+      <div class="reviewlist">
+        ${wrong.map(r=>{
+          const q = QUESTIONS[r.qid];
+          return `<div class="rq">
+            <div class="q">${q.q}</div>
+            <div class="yours">你的答案：${q.options[r.chosen]}</div>
+            <div class="a">正确答案：${q.options[q.correct]}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>` : `<div class="card" style="text-align:center;color:var(--good);font-weight:600;">🎉 全部答对，太厉害了！</div>`}
+  `;
+}
+
+function restartSame(){ const mode = session.mode; const sourceIds = mode==='exam'? QUESTIONS.map(q=>q.id) : session.ids.slice(); startSession(sourceIds, mode); }
+
+function goVocab(){
+  clearExamTimer();
+  const terms = Object.keys(state.vocab);
+  app.innerHTML = `
+    <div class="topbar"><button class="back" onclick="renderHome()">← 返回首页</button></div>
+    <h1>📖 生词本</h1>
+    <div class="sub">来自你答错题目中的荷兰语关键词，按加入顺序排列。答对相关题目后该词条仍会保留，方便考前扫读。</div>
+    ${terms.length===0? `<div class="hint">还没有生词 —— 去做几道题，答错的题目会自动把生词收录到这里。</div>` : `
+      <div class="pillrow" style="margin-bottom:14px;">
+        <span class="pill">共 ${terms.length} 个生词</span>
+        <button class="clearlink" onclick="clearVocab()">清空生词本</button>
+      </div>
+      ${terms.map(t=>{
+        const v = state.vocab[t];
+        return `<div class="vocab-card">
+          <div class="vocab-term">${t} <span style="font-weight:400;color:var(--sub);font-size:.85rem;">— ${v.zh}</span></div>
+          <div class="vocab-def">${v.def}</div>
+          <div class="vocab-from">来自题目：${v.from}</div>
+        </div>`;
+      }).join('')}
+    `}
+  `;
+}
+
+function clearVocab(){ if(confirm('确定清空生词本吗？')){ state.vocab={}; saveState(); goVocab(); } }
+
+function goStats(){
+  clearExamTimer();
+  app.innerHTML = `
+    <div class="topbar"><button class="back" onclick="renderHome()">← 返回首页</button></div>
+    <h1>📊 学习统计</h1>
+    <div class="card">
+      ${Object.keys(CH).map(c=>{
+        const cs = state.chapterStats[c] || {a:0,c:0};
+        const pct = cs.a? Math.round(100*cs.c/cs.a):0;
+        return `<div style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;font-size:.88rem;font-weight:600;">
+            <span>${CH[c].icon} ${CH[c].name}</span>
+            <span style="color:var(--sub);font-weight:400;">${cs.a?`${cs.c}/${cs.a} (${pct}%)`:'未练习'}</span>
+          </div>
+          <div class="progressbar" style="margin:6px 0 0;"><div style="width:${pct}%;background:${pct>=80?'var(--good)':pct>=50?'var(--accent)':'var(--bad)'}"></div></div>
+        </div>`;
+      }).join('')}
+    </div>
+    ${state.bestExam ? `<div class="card"><h2>模拟考记录</h2><div style="font-size:.9rem;">最佳成绩：<b style="color:${state.bestExam.correct>=EXAM_PASS?'var(--good)':'var(--bad)'}">${state.bestExam.correct}/${state.bestExam.total}</b>（${state.bestExam.correct>=EXAM_PASS?'通过':'未过线'}） · ${state.bestExam.date}</div></div>` : ''}
+  `;
+}
+
+function resetAll(){
+  if(confirm('确定要清空所有做题记录、错题和生词本吗？此操作不可撤销。')){
+    state = { wrongIds:{}, vocab:{}, attempts:0, correctCount:0, chapterStats:{}, bestExam:null };
+    saveState();
+    renderHome();
+  }
+}
+
+renderHome();
+</script>
